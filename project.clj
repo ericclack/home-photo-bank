@@ -5,7 +5,11 @@
 
   :managed-dependencies [[org.flatland/ordered "1.5.7"]]
   
-  :dependencies [[clj-time "0.14.2"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
+                 [org.clojure/tools.cli "0.3.5"]
+                 [org.clojure/tools.logging "0.4.0"]
+
+                 [clj-time "0.14.2"]
                  [compojure "1.6.0"]
                  [cprop "0.1.11"]
                  [funcool/struct "1.2.0"]
@@ -16,9 +20,6 @@
                  [metosin/muuntaja "0.4.2"]
                  [metosin/ring-http-response "0.9.0"]
                  [mount "0.1.11"]
-                 [org.clojure/clojure "1.9.0"]
-                 [org.clojure/tools.cli "0.3.5"]
-                 [org.clojure/tools.logging "0.4.0"]
                  
                  [org.webjars.bower/tether "1.4.3"]
                  [org.webjars/bootstrap "4.0.0-beta.3"]

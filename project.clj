@@ -5,10 +5,14 @@
 
   :managed-dependencies [[org.flatland/ordered "1.5.7"]]
   
-  :dependencies [[org.clojure/clojure "1.12.8"]
+  :dependencies [
+                                        ; Upgraded Dec-2026
+                 [org.clojure/clojure "1.12.8"]
                  [org.clojure/tools.cli "1.4.256"]
                  [org.clojure/tools.logging "1.3.2"]
+                 [org.clojure/core.memoize "1.2.281"]
 
+                                        ; To-do
                  [clj-time "0.14.2"]
                  [compojure "1.6.0"]
                  [cprop "0.1.11"]
@@ -33,7 +37,6 @@
                  [selmer "1.11.9"]
 
                  ;; ----
-                 [org.clojure/core.memoize "0.5.8"]
                  [environ "1.1.0"]
                  [clj-time "0.13.0"]
                  [image-resizer "0.1.9"]

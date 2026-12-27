@@ -6,8 +6,8 @@
   :managed-dependencies [[org.flatland/ordered "1.5.7"]]
   
   :dependencies [[org.clojure/clojure "1.12.8"]
-                 [org.clojure/tools.cli "0.3.5"]
-                 [org.clojure/tools.logging "0.4.0"]
+                 [org.clojure/tools.cli "1.4.256"]
+                 [org.clojure/tools.logging "1.3.2"]
 
                  [clj-time "0.14.2"]
                  [compojure "1.6.0"]

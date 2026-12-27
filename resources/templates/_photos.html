@@ -5,6 +5,7 @@
       <a href="/photo/{{p.path}}{% if back %}?back={{back|urlescape}}{% endif %}">
         <img src="/{{p.path|thumb}}"
 	     alt="{{p.name}}"
+	     id="{{p.path}}"
 	     loading="lazy"
 	     class="img-rounded img-thumbnail
 		    {% for k in p.keywords %}

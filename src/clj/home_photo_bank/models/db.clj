@@ -14,8 +14,10 @@
 
             [home-photo-bank.utils :as u]))
 
+(def database-url (env :database-url))
+
 (def db
-  (:db (mg/connect-via-uri (env :database-url))))
+  (:db (mg/connect-via-uri database-url)))
 
 (def coll "photos")
 

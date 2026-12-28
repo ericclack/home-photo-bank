@@ -2,6 +2,7 @@
   (:require [clojure.test :refer :all]
             [home-photo-bank.models.db :as db]
             [home-photo-bank.utils :as u]            
+            [home-photo-bank.test.utils :as tu]            
             [clojure.string :as s]
             [clj-time.core :as t]
             [clj-time.format :as tf]
@@ -9,6 +10,8 @@
 
 ;; TODO: We need some fixtures so that these tests can run against a
 ;; known set of photos
+
+(use-fixtures :once tu/use-test-database)
 
 (deftest test-1
   (testing "can access db"

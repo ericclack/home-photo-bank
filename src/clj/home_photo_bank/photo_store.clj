@@ -37,18 +37,21 @@
 
 ;; -------------------------------------------------------
 
+(def the-media-path (env :media-path))
+
 (defn media-path
   "A file object for this path inside the media directory.
   Path is expressed as a list of directories and an optional file"
-  [& path]    
-  (apply io/file (cons (env :media-path) path)))
+  [& path]
+  (println the-media-path)
+  (apply io/file (cons the-media-path path)))
 
 (defn thumbnail-file
   "Return the (location of the) thumbnail for this file"
   [file]
   (io/file (s/replace (str file)
-                      (env :media-path)
-                      (str (env :media-path) "/_thumbs"))))
+                      the-media-path
+                      (str the-media-path "/_thumbs"))))
 
 (defn split-extension
   "Return list of (name extension)"
@@ -122,7 +125,7 @@
      :name name
      :datetime (ex/get-date-created exif-data)
      :category (s/replace (.getParent photo)
-                          (str (env :media-path) "/")
+                          (str the-media-path "/")
                           "")
      :keywords (file-name-to-keywords name)
      :digest (get-digest photo)

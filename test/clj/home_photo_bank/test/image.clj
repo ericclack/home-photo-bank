@@ -5,6 +5,8 @@
             [home-photo-bank.photo-store :as ps]
             [home-photo-bank.exif :as ex]            
             [clojure.tools.logging :as log]
+            [home-photo-bank.test.utils :as tu]
+            
             ;;---
             [clojure.java.io    :as io]
             [clojure.string :as s]
@@ -17,6 +19,8 @@
 
 ;; -----------------------------------------------------
 ;; In Cider run tests with C-c C-t C-t
+
+(use-fixtures :once tu/use-test-env)
 
 (deftest test-image
   (testing "resize"

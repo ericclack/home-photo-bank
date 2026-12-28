@@ -3,7 +3,14 @@
             [ring.mock.request :refer :all]
             [home-photo-bank.handler :refer :all]
             [clojure.string :as s]
-            [clojure.tools.logging :as log]))
+            [clojure.tools.logging :as log]
+            [home-photo-bank.test.utils :as tu]
+            ))
+
+;; Because these tests are fetching via HTTP requests
+;; they don't use the test-env - how to fix?
+
+(use-fixtures :once tu/use-test-env)
 
 (deftest test-app0
   (testing "main route"

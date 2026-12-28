@@ -1,14 +1,19 @@
 (ns home-photo-bank.test.utils
   (:require [clojure.test :refer :all]
             [environ.core :refer [env]]
-            [home-photo-bank.utils :as u]
             [clojure.string :as s]
+            [clojure.tools.logging :as log]
+            
+            [home-photo-bank.utils :as u]
+            [home-photo-bank.photo-store :as ps]
             [home-photo-bank.models.db :as db]))
 
-(defn use-test-database
+(defn use-test-env
   "Use the test database instance"
   [f]
-  (with-redefs [db/database-url (env :database-test-url)]
+  (with-redefs [db/database-url (env :database-test-url)
+                ps/the-media-path (env :media-test-path)]
+    (log/warn "Env changed for test")
     (f)
     ))
 

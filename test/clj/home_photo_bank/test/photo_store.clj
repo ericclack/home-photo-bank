@@ -1,11 +1,12 @@
 (ns home-photo-bank.test.photo-store
   (:require [clojure.test :refer :all]
-            [home-photo-bank.photo-store :as ps]
             [clojure.string :as s]
-            [clojure.tools.logging :as log]))
+            [clojure.tools.logging :as log]
+            
+            [home-photo-bank.photo-store :as ps]
+            [home-photo-bank.test.utils :as tu]))
 
-;; These tests are hard-coded to my data, that needs to be
-;; changed!
+(use-fixtures :once tu/use-test-env)
 
 (deftest test-1
   (testing "get years"

@@ -8,10 +8,7 @@
             [clj-time.format :as tf]
             [clojure.tools.logging :as log]))
 
-;; TODO: We need some fixtures so that these tests can run against a
-;; known set of photos
-
-(use-fixtures :once tu/use-test-database)
+(use-fixtures :once tu/use-test-env)
 
 (deftest test-1
   (testing "can access db"

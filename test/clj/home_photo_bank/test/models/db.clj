@@ -18,6 +18,11 @@
   (testing "all photos"
     (is (= 5 (count (db/all-photos))))))
 
+(deftest photo-metadata
+  (testing "retrieve photo metadata"
+    (let [pm (db/photo-metadata "media-test/_test/sky.jpeg")]
+          (is (= (:category pm) "2015/1/1")))))
+
 (deftest test-following-item
   (let [a-list (list {:name "Fred" :age 10}
                      {:name "Bill" :age 11}

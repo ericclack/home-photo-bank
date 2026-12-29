@@ -68,9 +68,10 @@
                      (db/all-photos)))))
 
 (deftest notes-set!
-  (let [photo (first (db/all-photos))
+  (let [photo (first (db/photos-with-keyword "green"))
         photo-path (:path photo)]
-    (is (some? (db/set-photo-notes! photo-path "Some notes about this photo")))))
+    (is (some? (db/set-photo-notes! photo-path
+                                    "Some notes about this green photo")))))
 
 (deftest artist-get
   ;; At least one photo has an artist (really need a fixture)

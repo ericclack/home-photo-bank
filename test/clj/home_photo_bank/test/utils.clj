@@ -11,21 +11,49 @@
 
 (defn create-fixture
   []
-  (let [filename "sky.jpeg"
-        photo1-path "media-test/_test/sky.jpeg"
-        test-photo1 (db/photo-metadata photo1-path)]
-    (if-not test-photo1
+  (let [photos-path "media-test/_test"
+        sky-photo "sky.jpeg"
+        sunset-photo "sunset.jpeg"
+        flower-photo "flower_exif2.jpg"
+        
+        test-photo-sky    (db/photo-metadata (str photos-path "/" sky-photo))
+        test-photo-sunset (db/photo-metadata (str photos-path "/" sunset-photo))
+        test-photo-flower (db/photo-metadata (str photos-path "/" flower-photo))]
+
+    
+    (if-not test-photo-sky
       (db/set-photo-metadata!
-       {:_id photo1-path
-        :path photo1-path
-        :filename filename
-        :name filename
+       {:_id (str photos-path "/" sky-photo)
+        :path (str photos-path "/" sky-photo)
+        :filename sky-photo
+        :name sky-photo
         :datetime nil
         :category "2015/1/1"
-        :keywords (ps/file-name-to-keywords photo1-path)
-        })
+        :keywords '["sky" "cloud" "blue" "hill"]
+        :notes "Some notes about this photo of the sky"
+        }))
+    (if-not test-photo-sunset
+      (db/set-photo-metadata!
+       {:_id (str photos-path "/" sunset-photo)
+        :path (str photos-path "/" sunset-photo)
+        :filename sunset-photo
+        :name sunset-photo
+        :datetime nil
+        :category "2015/2/1"
+        :keywords '["sunset" "beach" "wave" "hill"]
+        }))
+    (if-not test-photo-flower
+      (db/set-photo-metadata!
+       {:_id (str photos-path "/" flower-photo)
+        :path (str photos-path "/" flower-photo)
+        :filename flower-photo
+        :name flower-photo
+        :datetime nil
+        :category "2015/3/1"
+        :keywords '["flower" "petal" "green"]
+        }))    
       
-      )))
+      ))
 
 (defn use-test-env
   "Use the test database instance

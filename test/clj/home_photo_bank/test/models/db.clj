@@ -14,6 +14,9 @@
   (testing "can access db"
     (is (some? (db/all-photos)))))
 
+(deftest all-photos
+  (testing "all photos"
+    (is (= 5 (count (db/all-photos))))))
 
 (deftest test-following-item
   (let [a-list (list {:name "Fred" :age 10}

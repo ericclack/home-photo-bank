@@ -3,17 +3,21 @@
             [environ.core :refer [env]]
             [clojure.string :as s]
             [clojure.tools.logging :as log]
+             [monger.core :as mg]
             
             [home-photo-bank.utils :as u]
             [home-photo-bank.photo-store :as ps]
             [home-photo-bank.models.db :as db]))
 
 (defn use-test-env
-  "Use the test database instance"
+  "Use the test database instance
+  and ensure we have some test data"
   [f]
+  
   (with-redefs [db/database-url (env :database-test-url)
+                db/db (:db (mg/connect-via-uri (env :database-test-url)))
                 ps/the-media-path (env :media-test-path)]
-    (log/warn "Env changed for test")
+    (log/warn "Env changed for test 2")
     (f)
     ))
 

@@ -9,17 +9,40 @@
             [home-photo-bank.photo-store :as ps]
             [home-photo-bank.models.db :as db]))
 
+(defn create-fixture
+  []
+  (let [filename "sky.jpeg"
+        photo1-path "media-test/_test/sky.jpeg"
+        test-photo1 (db/photo-metadata photo1-path)]
+    (if-not test-photo1
+      (db/set-photo-metadata!
+       {:_id photo1-path
+        :path photo1-path
+        :filename filename
+        :name filename
+        :datetime nil
+        :category "2015/1/1"
+        :keywords (ps/file-name-to-keywords photo1-path)
+        })
+      
+      )))
+
+
 (defn use-test-env
   "Use the test database instance
-  and ensure we have some test data"
+  and TODO: ensure we have some test data"
   [f]
   
   (with-redefs [db/database-url (env :database-test-url)
                 db/db (:db (mg/connect-via-uri (env :database-test-url)))
                 ps/the-media-path (env :media-test-path)]
-    (log/warn "Env changed for test 2")
-    (f)
+    (log/debug "Using test environment: file system and database")
+    
+      (create-fixture)
+      (f)
     ))
+
+;; -----------------------------------------------------------
 
 (deftest parent-category
   (testing "parent from y/m/d category"

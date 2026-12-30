@@ -7,9 +7,6 @@
             [home-photo-bank.test.utils :as tu]
             ))
 
-;; Because these tests are fetching via HTTP requests
-;; they don't use the test-env - how to fix?
-
 (use-fixtures :once tu/use-test-env)
 
 (deftest test-app0
@@ -30,6 +27,10 @@
     (let [response ((app) (request :get "/photos/2015"))]
       (is (s/includes? response "January")))))
           
+
+;; These tests don't seem to use our fixture, so query the
+;; live media folder. Fix by testing at a lower level? 
+
 (deftest test-location-url
   (testing "test no location url"
     (let [response ((app) (request :get "/photo/_location_url/media/_test/flower_exif2.jpg"))]

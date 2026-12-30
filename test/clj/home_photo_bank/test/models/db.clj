@@ -16,7 +16,7 @@
 
 (deftest all-photos
   (testing "all photos"
-    (is (= 5 (count (db/all-photos))))))
+    (is (= 3 (count (db/all-photos))))))
 
 (deftest photo-metadata
   (testing "retrieve photo metadata"

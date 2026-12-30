@@ -12,7 +12,7 @@
 
 (deftest test-1
   (testing "can access db"
-    (is (some? (db/all-photos)))))
+    (is (seq (db/all-photos)))))
 
 (deftest all-photos
   (testing "all photos"
@@ -55,25 +55,25 @@
              (db/keywords-across-photos photos-mock-1))))))
 
 (deftest keywords-get
-  (is (some? (:keywords (first (db/all-photos))))))
+  (is (seq (:keywords (first (db/all-photos))))))
 
 (deftest keywords-set
   (let [photo (first (db/all-photos))
         photo-path (:path photo)]
-    (is (some? (db/set-photo-keywords! photo-path ["test" "keywords"])))))
+    (is (seq (db/set-photo-keywords! photo-path ["test" "keywords"])))))
 
 (deftest notes-get
   ;; At least one photo has notes (really need a fixture)
-  (is (some? (filter #(% :notes)
-                     (db/all-photos)))))
+  (is (seq (filter #(% :notes)
+                           (db/all-photos)))))
 
 (deftest notes-set!
   (let [photo (first (db/photos-with-keyword "green"))
         photo-path (:path photo)]
-    (is (some? (db/set-photo-notes! photo-path
-                                    "Some notes about this green photo")))))
+    (is (seq (db/set-photo-notes! photo-path
+                                  "Some notes about this green photo")))))
 
 (deftest artist-get
   ;; At least one photo has an artist (really need a fixture)
-  (is (some? (filter #(% :artist)
-                     (db/all-photos)))))
+  (is (seq (filter #(% :artist)
+                   (db/all-photos)))))

@@ -35,6 +35,7 @@
       :category "2015/1/1"
       :keywords '["sky" "cloud" "blue" "hill"]
       :notes "Some notes about this photo of the sky"
+      :artist "An Artist"
       :test-fixture true
       })
 

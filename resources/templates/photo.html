@@ -26,7 +26,7 @@
        class="btn btn-outline-secondary btn-sm">{{word}}</a>
     {% endfor %}
 
-    <a href="/photos/_edit/{{photo.path}}{% if back %}?back={{back}}{% endif %}"
+    <a href="/photos/_edit/{{photo.path}}{% if back %}?back={{back}}#{{photo.path}}{% endif %}"
        class="btn btn-warning btn-sm">edit</a>    
 
     <button data="/photos/_select/{{photo.path}}"
@@ -46,7 +46,7 @@
 
   {% if back %}
   <div id="back-to-photos" class="side-button">
-    <a href="{{back}}" class="btn btn-outline-dark btn-sm" id="back"
+    <a href="{{back}}#{{photo.path}}" class="btn btn-outline-dark btn-sm" id="back"
        title="Back to photos">Back</a>
   </div>
   {% else %}
@@ -57,12 +57,12 @@
   {% endif %}
 
   <div id="next-photo" class="side-button">
-    <a href="/photo/_next/{{photo.path}}?from={{back}}" class="btn btn-outline-dark btn-sm"
+    <a href="/photo/_next/{{photo.path}}?from={{back}}#{{photo.path}}" class="btn btn-outline-dark btn-sm"
        title="Next photo">&gt;</a>
   </div>
 
   <div id="prev-photo" class="side-button">
-    <a href="/photo/_prev/{{photo.path}}?from={{back}}" class="btn btn-outline-dark btn-sm"
+    <a href="/photo/_prev/{{photo.path}}?from={{back}}#{{photo.path}}" class="btn btn-outline-dark btn-sm"
        title="Previous photo">&lt;</a>
   </div>
 

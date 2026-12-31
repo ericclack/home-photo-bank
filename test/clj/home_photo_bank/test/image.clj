@@ -49,7 +49,7 @@
       (is (nil? (metadata2 :artist)))))
   )
 
-(deftest exif-metadata
+(deftest exif-metadata-from-file
   (testing "gps-exif-metadata"
     (let [file (ps/media-path "_test" "sky.jpeg")
           metadata (ex/get-metadata file)]
@@ -59,7 +59,7 @@
       (is (= (metadata "GPS Longitude Ref") "W"))
          )))
 
-(deftest gps-metadata
+(deftest gps-metadata-from-file
   (testing "no-gps-metadata"
     (let [file (ps/media-path "_test" "flower_exif2.jpg")
           dms-pair (ex/get-gps-location-dms file)]

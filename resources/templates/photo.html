@@ -9,9 +9,15 @@
      data-toggle="collapse">
 
   <div id="full-size-photo-info" class="collapse hide">
-    <h1>{{photo.name}}</h1>
+    <h1>{{photo.name}}}</h1>
 
-    <div id="location"></div>
+    <div id="location">
+      {% if photo.location %}
+      <a id='location' class='btn btn-outline-info btn-sm'
+	 href='https://www.google.com/maps/search/?api=1&query={{photo.location.0}}%2C{{photo.location.1}}'
+	 target='_blank'>Map</a>
+      {% endif %}
+    </div>
     
     {% if photo.artist %}
       <p id="artist">Creator: {{photo.artist}}</p>
@@ -74,9 +80,13 @@
 {% endblock %}
 
 {% block page-scripts %}
-<script type="text/javascript">
-  $(document).ready(function() {
-      $("div#location").load("/photo/_location_button/{{photo.path}}");
-  });
-</script>
+{% comment %} Some photos don't have location in their metadata
+              but the server can look it up from exif {% endcomment %}
+  {% if not photo.location %}
+  <script type="text/javascript">
+    $(document).ready(function() {
+        $("div#location").load("/photo/_location_button/{{photo.path}}");
+    });
+  </script>
+  {% endif %}
 {% endblock %}

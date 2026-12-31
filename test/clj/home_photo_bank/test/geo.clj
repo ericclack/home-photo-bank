@@ -17,4 +17,8 @@
           [lat, long] (metadata :location)]
       (println lat long)
       (is (some? lat))
-      (is (some? long)))))
+      (is (some? long))
+      (is (<= 51.175 lat 51.176))
+      (is (<= -4.214 long -4.213))
+
+      )))

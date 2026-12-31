@@ -130,6 +130,8 @@
      :keywords (file-name-to-keywords name)
      :digest (get-digest photo)
      :artist (ex/get-artist exif-data)
+     ;; Lat, Long
+     :location '(nil nil)
      }))
 
 (defn move-photo-into-store!

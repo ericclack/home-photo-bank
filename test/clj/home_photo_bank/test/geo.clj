@@ -10,13 +10,10 @@
 
 (use-fixtures :once tu/use-test-env)
 
-(deftest test-test
-  (testing "just a test"
-    (let [a 1]
-      (is (= a 1)))))
-
 (deftest test-metadata-includes-gps
   (testing "Metadata generated from photo should include GPS"
     (let [file (ps/media-path "_test" "sunset.jpeg")
-          metadata (ps/make-photo-metadata file)]
-      (is (some? (metadata :gps))))))
+          metadata (ps/make-photo-metadata file)
+          [lat, long] (metadata :location)]
+      (is (some? lat))
+      (is (some? long)))))

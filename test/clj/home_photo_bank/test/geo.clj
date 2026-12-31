@@ -15,5 +15,6 @@
     (let [file (ps/media-path "_test" "sunset.jpeg")
           metadata (ps/make-photo-metadata file)
           [lat, long] (metadata :location)]
+      (println lat long)
       (is (some? lat))
       (is (some? long)))))

@@ -131,7 +131,7 @@
      :digest (get-digest photo)
      :artist (ex/get-artist exif-data)
      ;; Lat, Long
-     :location '(nil nil)
+     :location (ex/get-gps-location photo)
      }))
 
 (defn move-photo-into-store!

@@ -4,7 +4,7 @@
             [clojure.string :as s]
             [clojure.tools.logging :as log]
             
-            [home-photo-bank.routes.home :refer :all]
+            [home-photo-bank.photo-store :as ps]
             [home-photo-bank.test.utils :as tu]
             ))
 
@@ -14,3 +14,9 @@
   (testing "just a test"
     (let [a 1]
       (is (= a 1)))))
+
+(deftest test-metadata-includes-gps
+  (testing "Metadata generated from photo should include GPS"
+    (let [file (ps/media-path "_test" "sunset.jpeg")
+          metadata (ps/make-photo-metadata file)]
+      (is (some? (metadata :gps))))))
